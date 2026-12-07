@@ -2,21 +2,26 @@
 
 int main(void)
 {
-    int x[3][3];
-    int *p = &x[0][0];
-    int a, b;
-    for (a = 0; a < 9; a++)
-    {
-        scanf("%d", p + a);
+    int matrix[3][3];
+
+    /* 3×3の行列を入力する */
+    for (int row = 0; row < 3; row++) {
+        for (int col = 0; col < 3; col++) {
+            scanf("%d", &matrix[row][col]);
+        }
     }
-    for (a = 0; a < 3; a++)
-    {
-        for (b = 0; b < 3; b++)
-        {
-            printf("%d", *(p + b * 3 + a));
-            if (b < 2) printf(" ");
+
+    /* 行と列を入れ替えて出力する（転置） */
+    for (int row = 0; row < 3; row++) {
+        for (int col = 0; col < 3; col++) {
+            printf("%d", matrix[col][row]);
+
+            if (col < 2) {
+                printf(" ");
+            }
         }
         printf("\n");
     }
+
     return 0;
 }
